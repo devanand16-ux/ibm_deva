@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="vaultGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7048E8" />
+      <stop offset="55%" stop-color="#367BFA" />
+      <stop offset="100%" stop-color="#13C6B1" />
+    </linearGradient>
+  </defs>
+  <rect width="36" height="36" rx="10" fill="#10172A" />
+  <path
+    d="M18 5.5L28 9.75V17.25C28 23.6 23.75 29.2 18 31C12.25 29.2 8 23.6 8 17.25V9.75L18 5.5Z"
+    fill="url(#vaultGrad)"
+    fill-opacity="0.18"
+    stroke="url(#vaultGrad)"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <rect x="14" y="16" width="8" height="6.5" rx="1.5" stroke="#F0EDFF" stroke-width="1.8" />
+  <path d="M15.5 16V14C15.5 12.62 16.62 11.5 18 11.5C19.38 11.5 20.5 12.62 20.5 14V16" stroke="#13C6B1" stroke-width="1.8" stroke-linecap="round" />
+</svg>

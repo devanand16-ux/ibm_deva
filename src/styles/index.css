@@ -1,0 +1,192 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --cv-bg: #f5f7fb;
+  --cv-surface: #ffffff;
+  --cv-surface-glass: rgba(255, 255, 255, 0.88);
+  --cv-surface-alt: #f0edff;
+  --cv-surface-subtle: #f5f7fb;
+  --cv-border: #e1e6f0;
+  --cv-border-strong: #c9d2e3;
+  --cv-text-primary: #10172a;
+  --cv-text-secondary: #475569;
+  --cv-text-muted: #64748b;
+  --cv-purple: #7048e8;
+  --cv-blue: #367bfa;
+  --cv-teal: #0fa593;
+  --cv-lavender: #f0edff;
+  color-scheme: light;
+}
+
+html.dark {
+  --cv-bg: #10172a;
+  --cv-surface: #172038;
+  --cv-surface-glass: rgba(23, 32, 56, 0.78);
+  --cv-surface-alt: rgba(112, 72, 232, 0.14);
+  --cv-surface-subtle: #141c33;
+  --cv-border: rgba(240, 237, 255, 0.11);
+  --cv-border-strong: rgba(240, 237, 255, 0.22);
+  --cv-text-primary: #ffffff;
+  --cv-text-secondary: #cbd5e1;
+  --cv-text-muted: #94a3b8;
+  --cv-purple: #7048e8;
+  --cv-blue: #367bfa;
+  --cv-teal: #13c6b1;
+  --cv-lavender: #f0edff;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cv-bg);
+  color: var(--cv-text-primary);
+  font-family:
+    'IBM Plex Sans',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+html.dark body {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(112, 72, 232, 0.25), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 88% 5%, rgba(54, 123, 250, 0.18), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(19, 198, 177, 0.1), transparent 70%);
+  background-attachment: fixed;
+}
+
+html.light body {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 15% 0%, rgba(112, 72, 232, 0.08), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 90% 5%, rgba(19, 198, 177, 0.08), transparent 65%);
+  background-attachment: fixed;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-glass-card {
+  background: var(--cv-surface-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--cv-border);
+  border-radius: 1rem;
+  box-shadow:
+    0 10px 30px -12px rgba(16, 23, 42, 0.25),
+    0 1px 2px rgba(16, 23, 42, 0.08);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.cv-card {
+  background-color: var(--cv-surface);
+  border: 1px solid var(--cv-border);
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px -14px rgba(16, 23, 42, 0.22);
+}
+
+.cv-card-subtle {
+  background-color: var(--cv-surface-subtle);
+  border: 1px solid var(--cv-border);
+  border-radius: 0.75rem;
+}
+
+.cv-gradient-btn {
+  background: linear-gradient(135deg, #7048e8 0%, #367bfa 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(112, 72, 232, 0.55);
+  transition:
+    filter 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.cv-gradient-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -6px rgba(54, 123, 250, 0.55);
+}
+
+.cv-gradient-text {
+  background: linear-gradient(125deg, #7048e8 0%, #367bfa 52%, #13c6b1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cv-input {
+  background-color: var(--cv-surface-subtle);
+  border: 1px solid var(--cv-border);
+  border-radius: 0.625rem;
+  color: var(--cv-text-primary);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.cv-input:focus {
+  border-color: #367bfa;
+  box-shadow: 0 0 0 3px rgba(54, 123, 250, 0.2);
+  outline: none;
+}
+
+.cv-input::placeholder {
+  color: var(--cv-text-muted);
+}
+
+@keyframes cvFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cv-animate-in {
+  animation: cvFadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cvPulseSlow {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.cv-glow-pulse {
+  animation: cvPulseSlow 5s ease-in-out infinite;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid #13c6b1;
+  outline-offset: 2px;
+}
